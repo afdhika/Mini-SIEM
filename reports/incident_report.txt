@@ -2,3 +2,23 @@
 IP        : 10.10.10.5
 Attempts : 3 within 60 seconds
 
+[ALERT] MEDIUM brute force detected
+IP        : 8.8.8.8
+Attempts : 3 within 60 seconds
+
+[ALERT] MEDIUM brute force detected
+IP        : 8.8.8.8
+Attempts : 3 within 60 seconds
+
+[ALERT] MEDIUM brute force detected
+IP        : 8.8.8.8
+Attempts : 3 within 60 seconds
+
+[ALERT] MEDIUM brute force detected
+IP        : 8.8.8.8
+Attempts : 3 within 60 seconds
+
+[CRITICAL] Possible Account Compromise Detected
+Source IP : 8.8.8.8
+Reason    : Successful login after brute force activity
+
