@@ -1,0 +1,4 @@
+[ALERT] MEDIUM brute force detected
+IP        : 10.10.10.5
+Attempts : 3 within 60 seconds
+

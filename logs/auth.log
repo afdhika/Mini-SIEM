@@ -1,0 +1,12 @@
+2026-01-21 10:14:10 FAILED_LOGIN user=admin ip=192.168.1.20
+2026-01-21 10:14:12 FAILED_LOGIN user=admin ip=192.168.1.20
+2026-01-21 10:14:14 FAILED_LOGIN user=admin ip=192.168.1.20
+2026-01-21 10:15:00 LOGIN_SUCCESS user=admin ip=192.168.1.10
+2026-01-21 10:30:01 FAILED_LOGIN user=admin ip=10.10.10.10
+[NEW LOG] Failed password for root from 1.2.3.4 port 22 ssh2
+Jan 20 10:01:01 sshd[123]: Failed password for root from 10.10.10.5 port 22 ssh2
+Jan 20 10:01:10 sshd[123]: Failed password for root from 10.10.10.5 port 22 ssh2
+Jan 20 10:01:20 sshd[123]: Failed password for root from 10.10.10.5 port 22 ssh2
+Jan 20 10:01:01 sshd[123]: Failed password for root from 10.10.10.5 port 22 ssh2
+Jan 20 10:01:10 sshd[123]: Failed password for root from 10.10.10.5 port 22 ssh2
+Jan 20 10:01:20 sshd[123]: Failed password for root from 10.10.10.5 port 22 ssh2
