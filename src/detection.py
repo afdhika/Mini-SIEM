@@ -36,6 +36,18 @@ def get_severity(attempts):
     else:
         return "LOW"
 
+def calculate_risk_score(attempts, compromised):
+    score = 0
+
+    if attempts >= 3:
+        score += 30
+    if attempts >= 5:
+        score += 20
+    if compromised:
+        score += 50
+
+    return min(score, 100)
+
 def print_attack_summary(timeline):
     print("\n=== Attack Summary ===\n")
 
@@ -49,6 +61,7 @@ def print_attack_summary(timeline):
                 f"Max Attempts   : {data['max_attempts']}\n"
                 f"Compromised    : {'YES' if data['compromised'] else 'NO'}\n"
                 f"Compromise Time: {data['compromise_time']}\n"
+                f"Risk Score     : {data['risk_score']}/100\n"
                 "--------------------------------\n"
             )
 
@@ -122,13 +135,19 @@ with open(LOG_FILE, "r") as f:
                     "start_time": now_str(),
                     "max_attempts": 0,
                     "compromised": False,
-                    "compromise_time": None
+                    "compromise_time": None,
+                    "risk_score": 0
                 }
 
             # === UPDATE PEAK ATTEMPTS SETIAP FAILED ===
             attack_timeline[ip]["max_attempts"] = max(
                 attack_timeline[ip]["max_attempts"],
                 attempt_count
+            )
+
+            attack_timeline[ip]["risk_score"] = calculate_risk_score(
+                attack_timeline[ip]["max_attempts"],
+                attack_timeline[ip]["compromised"]
             )
 
             # === ALERT BRUTE FORCE ===
@@ -145,6 +164,7 @@ with open(LOG_FILE, "r") as f:
                     f"MITRE ID      : {mitre['technique_id']}\n"
                     f"Technique     : {mitre['technique']}\n"
                     f"Tactic        : {mitre['tactic']}\n"
+                    f"Risk Score    : {attack_timeline[ip]['risk_score']}/100\n"
                 )
 
                 print("\n" + alert_msg)
@@ -164,6 +184,10 @@ with open(LOG_FILE, "r") as f:
             if ip in suspected_ips:
                 attack_timeline[ip]["compromised"] = True
                 attack_timeline[ip]["compromise_time"] = now_str()
+                attack_timeline[ip]["risk_score"] = calculate_risk_score(
+                    attack_timeline[ip]["max_attempts"],
+                    True
+                )
 
                 alert_msg = (
                     "[CRITICAL] Possible Account Compromise Detected\n"
@@ -175,6 +199,7 @@ with open(LOG_FILE, "r") as f:
                     f"MITRE ID      : {mitre['technique_id']}\n"
                     f"Technique     : {mitre['technique']} (Successful Login)\n"
                     f"Tactic        : {mitre['tactic']}\n"
+                    f"Risk Score    : {attack_timeline[ip]['risk_score']}/100\n"
                 )
 
                 print("\n" + alert_msg)

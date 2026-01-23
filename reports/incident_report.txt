@@ -174,3 +174,92 @@ Max Attempts   : 8
 Compromised    : YES
 Compromise Time: 17:16:57
 --------------------------------
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.10
+Attempts      : 3 within 60 seconds
+Start Time    : 17:26:07
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 172.16.0.8
+Attempts      : 3 within 60 seconds
+Start Time    : 17:26:13
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 10.10.10.23
+Attempts      : 3 within 60 seconds
+Start Time    : 17:26:17
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.15
+Attempts      : 3 within 60 seconds
+Start Time    : 17:26:19
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 192.168.1.15
+Start Time    : 17:26:19
+Peak Attempts : 7
+Compromised   : YES
+Compromise At : 17:26:59
+MITRE ID      : T1110
+Technique     : Brute Force (Successful Login)
+Tactic        : Credential Access
+Risk Score    : 100/100
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 192.168.1.10
+Start Time    : 17:26:07
+Peak Attempts : 6
+Compromised   : YES
+Compromise At : 17:27:12
+MITRE ID      : T1110
+Technique     : Brute Force (Successful Login)
+Tactic        : Credential Access
+Risk Score    : 100/100
+
+
+=== Attack Summary ===
+
+IP Address     : 192.168.1.10
+Start Time     : 17:26:07
+Max Attempts   : 8
+Compromised    : YES
+Compromise Time: 17:27:12
+Risk Score     : 100/100
+--------------------------------
+IP Address     : 172.16.0.8
+Start Time     : 17:26:13
+Max Attempts   : 7
+Compromised    : NO
+Compromise Time: None
+Risk Score     : 50/100
+--------------------------------
+IP Address     : 10.10.10.23
+Start Time     : 17:26:17
+Max Attempts   : 9
+Compromised    : NO
+Compromise Time: None
+Risk Score     : 50/100
+--------------------------------
+IP Address     : 192.168.1.15
+Start Time     : 17:26:19
+Max Attempts   : 9
+Compromised    : YES
+Compromise Time: 17:26:59
+Risk Score     : 100/100
+--------------------------------
