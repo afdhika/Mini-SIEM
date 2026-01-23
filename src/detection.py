@@ -15,6 +15,14 @@ REPORT_PATH = os.path.join(REPORT_DIR, "incident_report.txt")
 THRESHOLD = 3          # failed attempts
 TIME_WINDOW = 60       # seconds
 
+MITRE_MAPPING = {
+    "BRUTE_FORCE": {
+        "technique_id": "T1110",
+        "technique": "Brute Force",
+        "tactic": "Credential Access"
+    }
+}
+
 os.makedirs(REPORT_DIR, exist_ok=True)
 
 # ======================
@@ -127,12 +135,16 @@ with open(LOG_FILE, "r") as f:
             if attempt_count >= THRESHOLD and ip not in alerted_ips:
                 severity = get_severity(attempt_count)
                 suspected_ips.add(ip)
+                mitre = MITRE_MAPPING["BRUTE_FORCE"]
 
                 alert_msg = (
                     f"[ALERT] {severity} brute force detected\n"
                     f"IP            : {ip}\n"
                     f"Attempts      : {attempt_count} within {TIME_WINDOW} seconds\n"
                     f"Start Time    : {attack_timeline[ip]['start_time']}\n"
+                    f"MITRE ID      : {mitre['technique_id']}\n"
+                    f"Technique     : {mitre['technique']}\n"
+                    f"Tactic        : {mitre['tactic']}\n"
                 )
 
                 print("\n" + alert_msg)
@@ -160,6 +172,9 @@ with open(LOG_FILE, "r") as f:
                     f"Peak Attempts : {attack_timeline[ip]['max_attempts']}\n"
                     f"Compromised   : YES\n"
                     f"Compromise At : {attack_timeline[ip]['compromise_time']}\n"
+                    f"MITRE ID      : {mitre['technique_id']}\n"
+                    f"Technique     : {mitre['technique']} (Successful Login)\n"
+                    f"Tactic        : {mitre['tactic']}\n"
                 )
 
                 print("\n" + alert_msg)
