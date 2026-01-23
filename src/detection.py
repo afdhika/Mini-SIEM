@@ -1,5 +1,4 @@
 from collections import defaultdict
-from datetime import timedelta
 import os
 import time
 
@@ -27,6 +26,8 @@ def get_severity(attempts):
     else:
         return "LOW"
 
+def now_str():
+    return time.strftime("%H:%M:%S")
 
 # ======================
 # INIT REPORT FILE
@@ -39,18 +40,18 @@ print("\n=== Real-time Log Monitoring Started ===")
 print("Waiting for new log entries...\n")
 
 # ======================
-# RUNTIME STATES
+# RUNTIME STATES (INI PENTING)
 # ======================
-failed_attempts = defaultdict(list)   # ip -> timestamps
+failed_attempts = defaultdict(list)   # ip -> list[timestamp]
 alerted_ips = set()                   # brute force already alerted
-suspected_ips = set()                 # brute force IPs waiting for success
+suspected_ips = set()                 # waiting for successful login
+attack_timeline = {}                  # ip -> timeline metadata
 
 # ======================
 # REAL-TIME MONITORING
 # ======================
 with open(LOG_FILE, "r") as f:
-    # lompat ke akhir file
-    f.seek(0, 2)
+    f.seek(0, os.SEEK_END)  # lompat ke akhir file
 
     while True:
         line = f.readline()
@@ -65,14 +66,14 @@ with open(LOG_FILE, "r") as f:
         # ======================
         # FAILED LOGIN DETECTION
         # ======================
-        if "Failed password" in line:
+        if "Failed password" in line and "from" in line:
             parts = line.split()
             ip = parts[parts.index("from") + 1]
 
             now = time.time()
             failed_attempts[ip].append(now)
 
-            # cleanup old attempts
+            # cleanup old attempts (rolling window)
             failed_attempts[ip] = [
                 t for t in failed_attempts[ip]
                 if now - t <= TIME_WINDOW
@@ -80,14 +81,31 @@ with open(LOG_FILE, "r") as f:
 
             attempt_count = len(failed_attempts[ip])
 
+            # === INIT TIMELINE SAAT FAILED LOGIN PERTAMA ===
+            if ip not in attack_timeline:
+                attack_timeline[ip] = {
+                    "start_time": now_str(),
+                    "max_attempts": 0,
+                    "compromised": False,
+                    "compromise_time": None
+                }
+
+            # === UPDATE PEAK ATTEMPTS SETIAP FAILED ===
+            attack_timeline[ip]["max_attempts"] = max(
+                attack_timeline[ip]["max_attempts"],
+                attempt_count
+            )
+
+            # === ALERT BRUTE FORCE ===
             if attempt_count >= THRESHOLD and ip not in alerted_ips:
                 severity = get_severity(attempt_count)
                 suspected_ips.add(ip)
 
                 alert_msg = (
                     f"[ALERT] {severity} brute force detected\n"
-                    f"IP        : {ip}\n"
-                    f"Attempts : {attempt_count} within {TIME_WINDOW} seconds\n"
+                    f"IP            : {ip}\n"
+                    f"Attempts      : {attempt_count} within {TIME_WINDOW} seconds\n"
+                    f"Start Time    : {attack_timeline[ip]['start_time']}\n"
                 )
 
                 print("\n" + alert_msg)
@@ -100,15 +118,21 @@ with open(LOG_FILE, "r") as f:
         # ======================
         # SUCCESSFUL LOGIN AFTER BRUTE FORCE
         # ======================
-        if "Accepted password" in line:
+        if "Accepted password" in line and "from" in line:
             parts = line.split()
             ip = parts[parts.index("from") + 1]
 
             if ip in suspected_ips:
+                attack_timeline[ip]["compromised"] = True
+                attack_timeline[ip]["compromise_time"] = now_str()
+
                 alert_msg = (
                     "[CRITICAL] Possible Account Compromise Detected\n"
-                    f"Source IP : {ip}\n"
-                    "Reason    : Successful login after brute force activity\n"
+                    f"IP            : {ip}\n"
+                    f"Start Time    : {attack_timeline[ip]['start_time']}\n"
+                    f"Peak Attempts : {attack_timeline[ip]['max_attempts']}\n"
+                    f"Compromised   : YES\n"
+                    f"Compromise At : {attack_timeline[ip]['compromise_time']}\n"
                 )
 
                 print("\n" + alert_msg)

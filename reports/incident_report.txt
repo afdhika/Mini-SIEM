@@ -22,3 +22,49 @@ Attempts : 3 within 60 seconds
 Source IP : 8.8.8.8
 Reason    : Successful login after brute force activity
 
+[ALERT] MEDIUM brute force detected
+IP            : 8.8.8.8
+Attempts      : 3 within 60 seconds
+Start Time    : 16:47:11
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 8.8.8.8
+Start Time    : 16:47:11
+Peak Attempts : 3
+Compromised   : YES
+Compromise At : 16:47:11
+
+[ALERT] MEDIUM brute force detected
+IP            : 10.10.10.23
+Attempts      : 3 within 60 seconds
+Start Time    : 16:53:38
+
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.15
+Attempts      : 3 within 60 seconds
+Start Time    : 16:53:50
+
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.10
+Attempts      : 3 within 60 seconds
+Start Time    : 16:53:33
+
+[ALERT] MEDIUM brute force detected
+IP            : 172.16.0.8
+Attempts      : 3 within 60 seconds
+Start Time    : 16:53:47
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 172.16.0.8
+Start Time    : 16:53:47
+Peak Attempts : 4
+Compromised   : YES
+Compromise At : 16:54:21
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 192.168.1.15
+Start Time    : 16:53:50
+Peak Attempts : 6
+Compromised   : YES
+Compromise At : 16:54:26
+
