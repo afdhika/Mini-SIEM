@@ -30,7 +30,7 @@ while True:
 
     event_type = random.choices(
         ["FAILED", "SUCCESS"],
-        weights=[80, 20]
+        weights=[95, 5] #Chance of failed login is higher
     )[0]
 
     if event_type == "FAILED":

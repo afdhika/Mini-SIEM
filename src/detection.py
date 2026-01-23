@@ -1,6 +1,8 @@
 from collections import defaultdict
 import os
 import time
+import signal
+import sys
 
 # ======================
 # CONFIGURATION
@@ -26,6 +28,25 @@ def get_severity(attempts):
     else:
         return "LOW"
 
+def print_attack_summary(timeline):
+    print("\n=== Attack Summary ===\n")
+
+    with open(REPORT_PATH, "a") as report:
+        report.write("\n=== Attack Summary ===\n\n")
+
+        for ip, data in timeline.items():
+            summary = (
+                f"IP Address     : {ip}\n"
+                f"Start Time     : {data['start_time']}\n"
+                f"Max Attempts   : {data['max_attempts']}\n"
+                f"Compromised    : {'YES' if data['compromised'] else 'NO'}\n"
+                f"Compromise Time: {data['compromise_time']}\n"
+                "--------------------------------\n"
+            )
+
+            print(summary)
+            report.write(summary)
+
 def now_str():
     return time.strftime("%H:%M:%S")
 
@@ -46,6 +67,12 @@ failed_attempts = defaultdict(list)   # ip -> list[timestamp]
 alerted_ips = set()                   # brute force already alerted
 suspected_ips = set()                 # waiting for successful login
 attack_timeline = {}                  # ip -> timeline metadata
+
+def handle_exit(sig, frame):
+    print_attack_summary(attack_timeline)
+    sys.exit(0)
+
+signal.signal(signal.SIGINT, handle_exit)
 
 # ======================
 # REAL-TIME MONITORING

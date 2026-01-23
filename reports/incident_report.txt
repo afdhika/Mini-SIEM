@@ -68,3 +68,40 @@ Peak Attempts : 6
 Compromised   : YES
 Compromise At : 16:54:26
 
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.10
+Attempts      : 3 within 60 seconds
+Start Time    : 17:04:05
+
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.15
+Attempts      : 3 within 60 seconds
+Start Time    : 17:04:07
+
+
+=== Attack Summary ===
+
+IP Address     : 192.168.1.10
+Start Time     : 17:04:05
+Max Attempts   : 3
+Compromised    : NO
+Compromise Time: None
+--------------------------------
+IP Address     : 192.168.1.15
+Start Time     : 17:04:07
+Max Attempts   : 3
+Compromised    : NO
+Compromise Time: None
+--------------------------------
+IP Address     : 10.10.10.23
+Start Time     : 17:04:12
+Max Attempts   : 2
+Compromised    : NO
+Compromise Time: None
+--------------------------------
+IP Address     : 172.16.0.8
+Start Time     : 17:04:17
+Max Attempts   : 2
+Compromised    : NO
+Compromise Time: None
+--------------------------------
