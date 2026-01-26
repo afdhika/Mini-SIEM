@@ -3,6 +3,7 @@ import os
 import time
 import signal
 import sys
+import json
 
 # ======================
 # CONFIGURATION
@@ -15,6 +16,7 @@ BLOCK_THRESHOLD = 70
 BLOCKLIST_FILE = os.path.join(REPORT_DIR, "blocked_ips.txt")
 THRESHOLD = 3          # failed attempts
 TIME_WINDOW = 60       # seconds
+JSON_REPORT_PATH = os.path.join(REPORT_DIR, "incident_report.json")
 
 MITRE_MAPPING = {
     "BRUTE_FORCE": {
@@ -29,6 +31,25 @@ os.makedirs(REPORT_DIR, exist_ok=True)
 # ======================
 # HELPERS
 # ======================
+
+def save_json_report(timeline):
+    data = []
+
+    for ip, info in timeline.items():
+        data.append({
+            "ip": ip,
+            "start_time": info["start_time"],
+            "max_attempts": info["max_attempts"],
+            "compromised": info["compromised"],
+            "compromise_time": info["compromise_time"],
+            "risk_score": info["risk_score"],
+            "mitre": MITRE_MAPPING["BRUTE_FORCE"]
+        })
+
+    with open(JSON_REPORT_PATH, "w") as f:
+        json.dump(data, f, indent=4)
+
+    print(f"[INFO] JSON incident report saved → {JSON_REPORT_PATH}")
 
 def block_ip(ip, reason):
     timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -102,6 +123,7 @@ attack_timeline = {}                  # ip -> timeline metadata
 
 def handle_exit(sig, frame):
     print_attack_summary(attack_timeline)
+    save_json_report(attack_timeline)
     sys.exit(0)
 
 signal.signal(signal.SIGINT, handle_exit)
