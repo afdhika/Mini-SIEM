@@ -93,6 +93,15 @@ The system will wait for new log entries in `logs/auth.log`.
 
 ---
 
+## Documentation
+Detailed documentation available in the `docs/` directory:
+- Incident Lifecycle
+- Event Correlation
+- Risk Scoring
+- Attack Simulation
+
+---
+
 ## 🧪 Log Simulation (Testing)
 
 You can simulate SSH attacks by appending logs manually or via a log generator:
