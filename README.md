@@ -44,6 +44,12 @@ This project is designed as a **security-focused portfolio** showcasing practica
 ```
 project-root/
 │
+├── docs/
+│   ├── attack-simulation.md
+│   ├── event-correlation.md
+│   ├── incident-lifecycle.md
+│   └── risk-scoring.md
+│
 ├── logs/
 │   └── auth.log
 │
@@ -53,9 +59,11 @@ project-root/
 │   └── blocked_ips.txt
 │
 ├── src/
-│   └── detection.py
-│
+│   ├── detection.py
+│   ├── log_generator.py
+│   └── log_parser.py
 └── README.md
+└── .gitignore
 ```
 
 ---
