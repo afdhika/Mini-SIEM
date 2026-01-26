@@ -120,6 +120,7 @@ failed_attempts = defaultdict(list)   # ip -> list[timestamp]
 alerted_ips = set()                   # brute force already alerted
 suspected_ips = set()                 # waiting for successful login
 attack_timeline = {}                  # ip -> timeline metadata
+blocked_ips = set()
 
 def handle_exit(sig, frame):
     print_attack_summary(attack_timeline)
@@ -182,6 +183,22 @@ with open(LOG_FILE, "r") as f:
                 attack_timeline[ip]["max_attempts"],
                 attack_timeline[ip]["compromised"]
             )
+
+            # ======================
+            # AUTOMATED RESPONSE (SIMULATED FIREWALL)
+            # ======================
+            if (
+                attack_timeline[ip]["risk_score"] >= BLOCK_THRESHOLD
+                and ip not in blocked_ips
+            ):
+                block_ip(ip, "Risk score exceeded threshold")
+                blocked_ips.add(ip)
+
+                with open(REPORT_PATH, "a") as report:
+                    report.write(
+                        f"[RESPONSE] IP {ip} BLOCKED automatically\n"
+                        f"Reason     : Risk Score {attack_timeline[ip]['risk_score']}\n\n"
+                    )
 
             # === ALERT BRUTE FORCE ===
             if attempt_count >= THRESHOLD and ip not in alerted_ips:
