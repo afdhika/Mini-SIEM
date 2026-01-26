@@ -4,6 +4,7 @@ import time
 import signal
 import sys
 import json
+import uuid
 
 # ======================
 # CONFIGURATION
@@ -24,6 +25,13 @@ MITRE_MAPPING = {
         "technique": "Brute Force",
         "tactic": "Credential Access"
     }
+}
+
+EVENT_IDS = {
+    "FAILED_LOGIN": "EVT-1001",
+    "BRUTE_FORCE": "EVT-2001",
+    "COMPROMISE": "EVT-3001",
+    "IP_BLOCKED": "EVT-4001"
 }
 
 os.makedirs(REPORT_DIR, exist_ok=True)
@@ -166,13 +174,20 @@ with open(LOG_FILE, "r") as f:
             # === INIT TIMELINE SAAT FAILED LOGIN PERTAMA ===
             if ip not in attack_timeline:
                 attack_timeline[ip] = {
+                    "correlation_id": str(uuid.uuid4()),
                     "start_time": now_str(),
                     "max_attempts": 0,
                     "compromised": False,
                     "compromise_time": None,
-                    "risk_score": 0
+                    "risk_score": 0,
                 }
 
+            print(
+                f"[EVENT {EVENT_IDS['FAILED_LOGIN']}] "
+                f"Failed login from {ip} | "
+                f"Correlation ID: {attack_timeline[ip]['correlation_id']}"
+            )
+                
             # === UPDATE PEAK ATTEMPTS SETIAP FAILED ===
             attack_timeline[ip]["max_attempts"] = max(
                 attack_timeline[ip]["max_attempts"],
@@ -197,6 +212,8 @@ with open(LOG_FILE, "r") as f:
                 with open(REPORT_PATH, "a") as report:
                     report.write(
                         f"[RESPONSE] IP {ip} BLOCKED automatically\n"
+                        f"Event ID      : {EVENT_IDS['IP_BLOCKED']}\n"
+                        f"Correlation ID: {attack_timeline[ip]['correlation_id']}\n"
                         f"Reason     : Risk Score {attack_timeline[ip]['risk_score']}\n\n"
                     )
 
@@ -215,6 +232,8 @@ with open(LOG_FILE, "r") as f:
                     f"Technique     : {mitre['technique']}\n"
                     f"Tactic        : {mitre['tactic']}\n"
                     f"Risk Score    : {attack_timeline[ip]['risk_score']}/100\n"
+                    f"Event ID      : {EVENT_IDS['BRUTE_FORCE']}\n"
+                    f"Correlation ID: {attack_timeline[ip]['correlation_id']}\n"
                 )
 
                 print("\n" + alert_msg)
@@ -256,7 +275,10 @@ with open(LOG_FILE, "r") as f:
                     f"MITRE ID      : {mitre['technique_id']}\n"
                     f"Technique     : {mitre['technique']} (Successful Login)\n"
                     f"Tactic        : {mitre['tactic']}\n"
-                    f"Risk Score    : {attack_timeline[ip]['risk_score']}/100\n"    
+                    f"Risk Score    : {attack_timeline[ip]['risk_score']}/100\n"  
+                    f"Event ID      : {EVENT_IDS['COMPROMISE']}\n"
+                    f"Correlation ID: {attack_timeline[ip]['correlation_id']}\n"
+
                 )
 
                 print("\n" + alert_msg)
