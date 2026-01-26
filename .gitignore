@@ -1,4 +1,4 @@
-auth.log
-blocked_ips.txt
-incident_report.txt
-incident_report.json
+logs/auth.log
+reports/blocked_ips.txt
+reports/incident_report.txt
+reports/incident_report.json
