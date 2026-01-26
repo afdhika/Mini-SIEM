@@ -73,6 +73,13 @@ project-root/
 cd src
 python detection.py
 ```
+How to run in Windowns (Simulation)
+
+```bash
+cd src
+python detection.py
+python log_generator.py
+```
 
 The system will wait for new log entries in `logs/auth.log`.
 
