@@ -1,4 +1,22 @@
-logs/auth.log
-reports/blocked_ips.txt
-reports/incident_report.txt
-reports/incident_report.json
+# ======================
+# Runtime Logs
+# ======================
+logs/*.log
+
+# ======================
+# Generated Reports
+# ======================
+reports/*.txt
+reports/*.json
+
+# ======================
+# Python
+# ======================
+__pycache__/
+*.pyc
+
+# ======================
+# OS / Editor
+# ======================
+.DS_Store
+.vscode/
