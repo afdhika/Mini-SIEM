@@ -1,3 +1,4 @@
-*.log
-*.txt
-*.json
+auth.log
+blocked_ips.txt
+incident_report.txt
+incident_report.json
