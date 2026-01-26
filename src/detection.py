@@ -11,7 +11,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_FILE = os.path.join(BASE_DIR, "logs", "auth.log")
 REPORT_DIR = os.path.join(BASE_DIR, "reports")
 REPORT_PATH = os.path.join(REPORT_DIR, "incident_report.txt")
-
+BLOCK_THRESHOLD = 70
+BLOCKLIST_FILE = os.path.join(REPORT_DIR, "blocked_ips.txt")
 THRESHOLD = 3          # failed attempts
 TIME_WINDOW = 60       # seconds
 
@@ -28,6 +29,16 @@ os.makedirs(REPORT_DIR, exist_ok=True)
 # ======================
 # HELPERS
 # ======================
+
+def block_ip(ip, reason):
+    timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    entry = f"{timestamp} | {ip} | BLOCKED | {reason}\n"
+
+    with open(BLOCKLIST_FILE, "a") as f:
+        f.write(entry)
+
+    print(f"[RESPONSE] IP {ip} has been BLOCKED ({reason})")
+
 def get_severity(attempts):
     if attempts >= 5:
         return "HIGH"
@@ -182,12 +193,19 @@ with open(LOG_FILE, "r") as f:
             ip = parts[parts.index("from") + 1]
 
             if ip in suspected_ips:
+                mitre = MITRE_MAPPING["BRUTE_FORCE"]
+
                 attack_timeline[ip]["compromised"] = True
                 attack_timeline[ip]["compromise_time"] = now_str()
+                
                 attack_timeline[ip]["risk_score"] = calculate_risk_score(
                     attack_timeline[ip]["max_attempts"],
                     True
                 )
+
+                # === AUTO RESPONSE ===
+                if attack_timeline[ip]["risk_score"] >= BLOCK_THRESHOLD:
+                    block_ip(ip, "Account Compromise Detected")
 
                 alert_msg = (
                     "[CRITICAL] Possible Account Compromise Detected\n"
@@ -199,7 +217,7 @@ with open(LOG_FILE, "r") as f:
                     f"MITRE ID      : {mitre['technique_id']}\n"
                     f"Technique     : {mitre['technique']} (Successful Login)\n"
                     f"Tactic        : {mitre['tactic']}\n"
-                    f"Risk Score    : {attack_timeline[ip]['risk_score']}/100\n"
+                    f"Risk Score    : {attack_timeline[ip]['risk_score']}/100\n"    
                 )
 
                 print("\n" + alert_msg)

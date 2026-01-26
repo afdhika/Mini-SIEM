@@ -263,3 +263,228 @@ Compromised    : YES
 Compromise Time: 17:26:59
 Risk Score     : 100/100
 --------------------------------
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.15
+Attempts      : 3 within 60 seconds
+Start Time    : 17:42:52
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 10.10.10.23
+Attempts      : 3 within 60 seconds
+Start Time    : 17:43:00
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 172.16.0.8
+Attempts      : 3 within 60 seconds
+Start Time    : 17:42:55
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.10
+Attempts      : 3 within 60 seconds
+Start Time    : 17:43:18
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 192.168.1.15
+Start Time    : 17:42:52
+Peak Attempts : 9
+Compromised   : YES
+Compromise At : 17:43:49
+MITRE ID      : T1110
+Technique     : Brute Force (Successful Login)
+Tactic        : Credential Access
+Risk Score    : 100/100
+
+
+=== Attack Summary ===
+
+IP Address     : 192.168.1.15
+Start Time     : 17:42:52
+Max Attempts   : 9
+Compromised    : YES
+Compromise Time: 17:43:49
+Risk Score     : 100/100
+--------------------------------
+IP Address     : 172.16.0.8
+Start Time     : 17:42:55
+Max Attempts   : 10
+Compromised    : NO
+Compromise Time: None
+Risk Score     : 50/100
+--------------------------------
+IP Address     : 10.10.10.23
+Start Time     : 17:43:00
+Max Attempts   : 5
+Compromised    : NO
+Compromise Time: None
+Risk Score     : 50/100
+--------------------------------
+IP Address     : 192.168.1.10
+Start Time     : 17:43:18
+Max Attempts   : 7
+Compromised    : NO
+Compromise Time: None
+Risk Score     : 50/100
+--------------------------------
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.10
+Attempts      : 3 within 60 seconds
+Start Time    : 17:45:49
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.15
+Attempts      : 3 within 60 seconds
+Start Time    : 17:45:54
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 172.16.0.8
+Attempts      : 3 within 60 seconds
+Start Time    : 17:46:07
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 10.10.10.23
+Attempts      : 3 within 60 seconds
+Start Time    : 17:45:59
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+
+=== Attack Summary ===
+
+IP Address     : 192.168.1.10
+Start Time     : 17:45:49
+Max Attempts   : 10
+Compromised    : NO
+Compromise Time: None
+Risk Score     : 50/100
+--------------------------------
+IP Address     : 192.168.1.15
+Start Time     : 17:45:54
+Max Attempts   : 9
+Compromised    : NO
+Compromise Time: None
+Risk Score     : 50/100
+--------------------------------
+IP Address     : 10.10.10.23
+Start Time     : 17:45:59
+Max Attempts   : 4
+Compromised    : NO
+Compromise Time: None
+Risk Score     : 30/100
+--------------------------------
+IP Address     : 172.16.0.8
+Start Time     : 17:46:07
+Max Attempts   : 6
+Compromised    : NO
+Compromise Time: None
+Risk Score     : 50/100
+--------------------------------
+[ALERT] MEDIUM brute force detected
+IP            : 10.10.10.23
+Attempts      : 3 within 60 seconds
+Start Time    : 17:47:23
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.10
+Attempts      : 3 within 60 seconds
+Start Time    : 17:47:25
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 192.168.1.15
+Attempts      : 3 within 60 seconds
+Start Time    : 17:47:36
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[ALERT] MEDIUM brute force detected
+IP            : 172.16.0.8
+Attempts      : 3 within 60 seconds
+Start Time    : 17:47:42
+MITRE ID      : T1110
+Technique     : Brute Force
+Tactic        : Credential Access
+Risk Score    : 30/100
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 192.168.1.10
+Start Time    : 17:47:25
+Peak Attempts : 10
+Compromised   : YES
+Compromise At : 17:48:22
+MITRE ID      : T1110
+Technique     : Brute Force (Successful Login)
+Tactic        : Credential Access
+Risk Score    : 100/100
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 192.168.1.15
+Start Time    : 17:47:36
+Peak Attempts : 4
+Compromised   : YES
+Compromise At : 17:50:22
+MITRE ID      : T1110
+Technique     : Brute Force (Successful Login)
+Tactic        : Credential Access
+Risk Score    : 80/100
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 10.10.10.23
+Start Time    : 17:47:23
+Peak Attempts : 14
+Compromised   : YES
+Compromise At : 17:50:29
+MITRE ID      : T1110
+Technique     : Brute Force (Successful Login)
+Tactic        : Credential Access
+Risk Score    : 100/100
+
+[CRITICAL] Possible Account Compromise Detected
+IP            : 172.16.0.8
+Start Time    : 17:47:42
+Peak Attempts : 12
+Compromised   : YES
+Compromise At : 17:51:05
+MITRE ID      : T1110
+Technique     : Brute Force (Successful Login)
+Tactic        : Credential Access
+Risk Score    : 100/100
+
